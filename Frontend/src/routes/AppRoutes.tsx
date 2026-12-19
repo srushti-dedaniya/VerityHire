@@ -21,6 +21,8 @@ import ResetPasswordPage from '@/pages/auth/ResetPasswordPage'
 import RoleSelectionPage from '@/pages/auth/RoleSelectionPage'
 import StudentRegistrationPage from '@/pages/auth/StudentRegistrationPage'
 
+import NotificationsPage from '@/pages/common/NotificationsPage'
+
 import AnalysisHistory from '@/pages/student/AnalysisHistory'
 import ApplicationTracker from '@/pages/student/ApplicationTracker'
 import CertificateVerification from '@/pages/student/CertificateVerification'
@@ -29,19 +31,23 @@ import CodingWorkspace from '@/pages/student/CodingWorkspace'
 import EvidenceDashboard from '@/pages/student/EvidenceDashboard'
 import GitHubConnect from '@/pages/student/GitHubConnect'
 import JDMatcher from '@/pages/student/JDMatcher'
+import JobDiscovery from '@/pages/student/JobDiscovery'
 import LearningRoadmap from '@/pages/student/LearningRoadmap'
 import MyInterviews from '@/pages/student/MyInterviews'
+import MyOffers from '@/pages/student/MyOffers'
 import ProjectVerification from '@/pages/student/ProjectVerification'
 import ResumeAnalysisResult from '@/pages/student/ResumeAnalysisResult'
 import ResumeAnalyzer from '@/pages/student/ResumeAnalyzer'
 import ResumeImprover from '@/pages/student/ResumeImprover'
 import RoadmapDetails from '@/pages/student/RoadmapDetails'
+import SavedJobs from '@/pages/student/SavedJobs'
 import SkillDetails from '@/pages/student/SkillDetails'
 import SkillGapAnalysis from '@/pages/student/SkillGapAnalysis'
 import StudentDashboard from '@/pages/student/StudentDashboard'
 import StudentInterviewFeedback from '@/pages/student/InterviewFeedback'
 import StudentInterviewRoom from '@/pages/student/InterviewRoom'
 
+import ApplicationReview from '@/pages/hr/ApplicationReview'
 import AssessmentBuilder from '@/pages/hr/AssessmentBuilder'
 import BatchResumeUpload from '@/pages/hr/BatchResumeUpload'
 import CandidateComparison from '@/pages/hr/CandidateComparison'
@@ -53,7 +59,10 @@ import EvidenceReports from '@/pages/hr/EvidenceReports'
 import HRDashboard from '@/pages/hr/HRDashboard'
 import HRInterviewRoom from '@/pages/hr/InterviewRoom'
 import InterviewScheduling from '@/pages/hr/InterviewScheduling'
+import JobManagement from '@/pages/hr/JobManagement'
+import OfferManagement from '@/pages/hr/OfferManagement'
 import RecruitmentAnalytics from '@/pages/hr/RecruitmentAnalytics'
+import RecruitmentPipeline from '@/pages/hr/RecruitmentPipeline'
 
 export default function AppRoutes() {
   return (
@@ -103,6 +112,11 @@ export default function AppRoutes() {
             <Route path="interview-room" element={<StudentInterviewRoom />} />
             <Route path="interview-feedback" element={<StudentInterviewFeedback />} />
             <Route path="applications" element={<ApplicationTracker />} />
+            <Route path="applications/:applicationId" element={<ApplicationTracker />} />
+            <Route path="jobs" element={<JobDiscovery />} />
+            <Route path="saved-jobs" element={<SavedJobs />} />
+            <Route path="offers" element={<MyOffers />} />
+            <Route path="notifications" element={<NotificationsPage />} />
           </Route>
         </Route>
       </Route>
@@ -115,6 +129,11 @@ export default function AppRoutes() {
             <Route path="dashboard" element={<HRDashboard />} />
             <Route path="company-profile" element={<CompanyProfile />} />
             <Route path="create-job" element={<CreateJob />} />
+            <Route path="jobs" element={<JobManagement />} />
+            <Route path="jobs/:jobId/pipeline" element={<RecruitmentPipeline />} />
+            <Route path="applications/:applicationId" element={<ApplicationReview />} />
+            <Route path="offers" element={<OfferManagement />} />
+            <Route path="notifications" element={<NotificationsPage />} />
             <Route path="batch-upload" element={<BatchResumeUpload />} />
             <Route path="batches/:batchId/ranking" element={<CandidateRanking />} />
             <Route path="batches/:batchId/candidates/:candidateId" element={<CandidateDetails />} />

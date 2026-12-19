@@ -1,8 +1,12 @@
 import {
+  Bell,
   BookOpen,
+  Bookmark,
   Briefcase,
   Code2,
+  Compass,
   FileSearch,
+  Gift,
   GitBranch,
   LayoutDashboard,
   LogOut,
@@ -13,20 +17,26 @@ import {
 } from 'lucide-react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import BrandMark from '@/components/common/BrandMark'
+import NotificationBell from '@/components/notifications/NotificationBell'
 import { useAuth } from '@/context/AuthContext'
 import { cn } from '@/lib/utils'
 
 const studentLinks = [
   { to: '/student/dashboard', label: 'Overview', icon: LayoutDashboard },
+  { to: '/student/jobs', label: 'Discover Jobs', icon: Compass },
+  { to: '/student/saved-jobs', label: 'Saved Jobs', icon: Bookmark },
+  { to: '/student/applications', label: 'My Applications', icon: Briefcase },
+  { to: '/student/offers', label: 'My Offers', icon: Gift },
   { to: '/student/resume-analyzer', label: 'Resume Analyzer', icon: FileSearch },
   { to: '/student/history', label: 'Analysis History', icon: BookOpen },
   { to: '/student/skill-gap', label: 'Skill Gap Analysis', icon: TrendingUp },
   { to: '/student/github', label: 'GitHub Evidence', icon: GitBranch },
   { to: '/student/project-verification', label: 'Project & URLs', icon: Target },
   { to: '/student/evidence', label: 'Evidence Vault', icon: Sparkles },
-  { to: '/student/roadmap', label: 'Learning Roadmap', icon: Briefcase },
+  { to: '/student/roadmap', label: 'Learning Roadmap', icon: BookOpen },
   { to: '/student/coding-assessments', label: 'Coding Assessments', icon: Code2 },
   { to: '/student/interviews', label: 'My Interviews', icon: MessageSquare },
+  { to: '/student/notifications', label: 'Notifications', icon: Bell },
 ]
 
 export default function StudentLayout() {
@@ -109,6 +119,7 @@ export default function StudentLayout() {
             </p>
           </div>
           <div className="flex items-center gap-3">
+            <NotificationBell to="/student/notifications" />
             <span className="hidden rounded-full bg-beige/70 px-3 py-1 text-xs font-medium text-espresso sm:inline">
               {user?.email}
             </span>

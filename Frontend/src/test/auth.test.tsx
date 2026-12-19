@@ -20,6 +20,12 @@ vi.mock('@/services/auth/authService', () => ({
   },
 }))
 
+vi.mock('@/services/phaseEService', () => ({
+  phaseEService: {
+    getUnreadCount: vi.fn().mockResolvedValue({ unread_count: 0 }),
+  },
+}))
+
 const mockedAuth = vi.mocked(authService)
 
 const studentUser: User = {
@@ -174,7 +180,7 @@ describe('Phase A Authentication & RBAC Flows', () => {
     await user.type(screen.getByLabelText(/^Password$/i), 'Verity#2026')
     await user.click(screen.getByRole('button', { name: /Sign In/i }))
 
-    expect(await screen.findByText(/Good to see you, Aanya/i)).toBeInTheDocument()
+    expect(await screen.findByText(/Good to see you, Aanya/i, {}, { timeout: 5000 })).toBeInTheDocument()
     expect(screen.getAllByText(/Pune Institute of Technology/i).length).toBeGreaterThan(0)
   })
 

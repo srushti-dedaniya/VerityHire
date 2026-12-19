@@ -1,4 +1,4 @@
-# VerityHire — API Overview (Phase A + B)
+# VerityHire — API Overview (Phases A–E)
 
 Base prefix: `/api/v1` · OpenAPI docs: `http://localhost:8000/docs`
 
@@ -65,3 +65,16 @@ Base prefix: `/api/v1` · OpenAPI docs: `http://localhost:8000/docs`
 - **Consent & Recording:** `POST /api/v1/interviews/{id}/consent`, `POST .../recording/start`, `POST .../recording/stop`, `GET .../recording`
 - **Transcription & AI Rubric:** `POST/GET /api/v1/interviews/{id}/transcript|transcribe`, `POST/GET /api/v1/interviews/{id}/analyze|analysis`
 - **Unified Report (`HR`):** `GET /api/v1/hr/candidates/{candidate_id}/assessment-report`, `GET .../assessment-history`
+
+## Phase E: Recruitment Pipeline, Jobs, Notifications, Analytics & Offers
+
+*(Coexists with Phase B `/api/v1/jobs/` JD endpoints without conflict.)*
+
+- **HR Job Postings (`HR`):** `POST/GET /api/v1/hr/jobs/`, `PUT/DELETE /api/v1/hr/jobs/{job_id}`, `POST /api/v1/hr/jobs/{job_id}/{publish|pause|close|archive|duplicate}`
+- **Student Job Discovery & Bookmarks:** `GET /api/v1/job-postings/` (search, location, work_mode, employment_type, experience_level, skill, sort `newest|deadline|relevance`, pagination), `GET /api/v1/job-postings/{job_id}`, `POST/DELETE /api/v1/student/saved-jobs/{job_id}`, `GET /api/v1/student/saved-jobs/`
+- **Applications & Kanban Pipeline:**
+  - Student: `POST /api/v1/applications/`, `GET /api/v1/student/applications/`, `GET /api/v1/student/applications/{id}`, `POST /api/v1/student/applications/{id}/withdraw`
+  - HR: `GET /api/v1/hr/jobs/{job_id}/applications`, `GET /api/v1/hr/applications/{id}`, `POST /api/v1/hr/applications/{id}/status` (validates transitions; backward moves require reason), `POST /api/v1/hr/applications/{id}/notes`, `POST /api/v1/hr/applications/{id}/link-assessment`, `POST /api/v1/hr/applications/{id}/link-interview`
+- **Notifications (DB-backed):** `GET /api/v1/notifications/`, `GET /api/v1/notifications/unread-count`, `POST /api/v1/notifications/{id}/read`, `POST /api/v1/notifications/read-all`, `DELETE /api/v1/notifications/{id}`
+- **HR Hiring Analytics (`HR`):** `GET /api/v1/hr/analytics/{overview|applications|pipeline|conversion}` (scoped strictly to owning recruiter)
+- **Offers:** `POST /api/v1/hr/applications/{application_id}/offers`, `GET /api/v1/hr/offers/`, `GET /api/v1/student/offers/`, `GET /api/v1/offers/{offer_id}`, `POST /api/v1/student/offers/{offer_id}/{accept|decline}`, `POST /api/v1/hr/offers/{offer_id}/withdraw`

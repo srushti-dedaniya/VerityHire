@@ -1,6 +1,7 @@
 """SQLAlchemy ORM model exports for Alembic metadata discovery."""
 
 from app.database.connections.postgres import Base
+from app.models.application import ApplicationStatusHistory, HRApplicationNote, JobApplication
 from app.models.assessment import (
     Assessment,
     AssessmentAssignment,
@@ -21,7 +22,10 @@ from app.models.interview_report import (
     InterviewTranscript,
 )
 from app.models.job import JobDescription
+from app.models.job_offer import JobOffer, OfferStatusHistory
+from app.models.job_posting import JobPosting, SavedJob
 from app.models.learning_roadmap import LearningRoadmap, RoadmapProgress, RoadmapTask, RoadmapWeek
+from app.models.notification import Notification, NotificationPreference
 from app.models.password_reset_token import PasswordResetToken
 from app.models.project_certificate_evidence import CertificateEvidence, ProjectEvidence
 from app.models.recording import InterviewRecording
@@ -79,4 +83,13 @@ __all__ = [
     "InterviewTranscript",
     "InterviewEvaluation",
     "CandidateAssessmentSummary",
+    "JobPosting",
+    "SavedJob",
+    "JobApplication",
+    "ApplicationStatusHistory",
+    "HRApplicationNote",
+    "Notification",
+    "NotificationPreference",
+    "JobOffer",
+    "OfferStatusHistory",
 ]

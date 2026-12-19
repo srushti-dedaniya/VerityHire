@@ -1,9 +1,12 @@
 import {
   BarChart3,
+  Bell,
+  Briefcase,
   Building2,
   CalendarClock,
   ClipboardCheck,
   FileStack,
+  Gift,
   GitCompare,
   LayoutDashboard,
   LogOut,
@@ -14,12 +17,14 @@ import {
 } from 'lucide-react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import BrandMark from '@/components/common/BrandMark'
+import NotificationBell from '@/components/notifications/NotificationBell'
 import { useAuth } from '@/context/AuthContext'
 import { cn } from '@/lib/utils'
 
 const hrLinks = [
   { to: '/hr/dashboard', label: 'Overview', icon: LayoutDashboard },
   { to: '/hr/company-profile', label: 'Company Profile', icon: Building2 },
+  { to: '/hr/jobs', label: 'Posted Jobs', icon: Briefcase },
   { to: '/hr/create-job', label: 'Create Job', icon: PlusSquare },
   { to: '/hr/batch-upload', label: 'Batch Screening', icon: FileStack },
   { to: '/hr/candidate-ranking', label: 'Candidate Ranking', icon: Users },
@@ -28,7 +33,9 @@ const hrLinks = [
   { to: '/hr/interviews', label: 'Scheduling', icon: CalendarClock },
   { to: '/hr/assessment-builder', label: 'Assessments', icon: ClipboardCheck },
   { to: '/hr/interview-room', label: 'Interview Room', icon: Video },
+  { to: '/hr/offers', label: 'Offers', icon: Gift },
   { to: '/hr/analytics', label: 'Analytics', icon: BarChart3 },
+  { to: '/hr/notifications', label: 'Notifications', icon: Bell },
 ]
 
 export default function HRLayout() {
@@ -101,6 +108,7 @@ export default function HRLayout() {
             </p>
           </div>
           <div className="flex items-center gap-3">
+            <NotificationBell to="/hr/notifications" />
             <span className="hidden rounded-full border border-teal/20 bg-teal/5 px-3 py-1 text-xs font-semibold text-teal sm:inline">
               {recruiterProfile?.designation ?? 'Recruiter'}
             </span>

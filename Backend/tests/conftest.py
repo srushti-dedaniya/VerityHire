@@ -28,6 +28,8 @@ engine = create_engine(TEST_DATABASE_URL, pool_pre_ping=True, future=True)
 TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 TRUNCATE_TABLES = (
+    "offer_status_history, job_offers, notification_preferences, notifications, "
+    "hr_application_notes, application_status_history, job_applications, saved_jobs, job_postings, "
     "candidate_assessment_summaries, interview_evaluations, interview_transcripts, "
     "interview_recordings, interview_questions, interview_consents, interview_participants, interviews, "
     "assessment_integrity_events, test_case_results, code_submissions, assessment_sessions, "
