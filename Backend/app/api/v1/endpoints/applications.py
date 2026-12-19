@@ -12,6 +12,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.dependencies import require_hr, require_student
+from app.core.rate_limit import rate_limit_scope
 from app.database.connections.postgres import get_db_session
 from app.models.application import ApplicationStatusHistory, HRApplicationNote, JobApplication
 from app.models.assessment import Assessment, AssessmentAssignment
@@ -116,7 +117,12 @@ def _serialize_application(db: Session, app_obj: JobApplication, include_hr_note
     return data
 
 
-@router.post("/applications/", status_code=status.HTTP_201_CREATED, summary="Submit student application to a published job")
+@router.post(
+    "/applications/",
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(rate_limit_scope("application_submit", max_requests=25, window_seconds=60))],
+    summary="Submit student application to a published job",
+)
 def submit_application(
     payload: SubmitApplicationRequest,
     current_user: User = Depends(require_student),

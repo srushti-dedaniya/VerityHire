@@ -1,4 +1,4 @@
-# VerityHire — API Overview (Phases A–E)
+# VerityHire — API Overview (Phases A–G)
 
 Base prefix: `/api/v1` · OpenAPI docs: `http://localhost:8000/docs`
 
@@ -78,3 +78,9 @@ Base prefix: `/api/v1` · OpenAPI docs: `http://localhost:8000/docs`
 - **Notifications (DB-backed):** `GET /api/v1/notifications/`, `GET /api/v1/notifications/unread-count`, `POST /api/v1/notifications/{id}/read`, `POST /api/v1/notifications/read-all`, `DELETE /api/v1/notifications/{id}`
 - **HR Hiring Analytics (`HR`):** `GET /api/v1/hr/analytics/{overview|applications|pipeline|conversion}` (scoped strictly to owning recruiter)
 - **Offers:** `POST /api/v1/hr/applications/{application_id}/offers`, `GET /api/v1/hr/offers/`, `GET /api/v1/student/offers/`, `GET /api/v1/offers/{offer_id}`, `POST /api/v1/student/offers/{offer_id}/{accept|decline}`, `POST /api/v1/hr/offers/{offer_id}/withdraw`
+
+## Phase G: AI Job Assistant, Platform Recommender & Multi-Platform Publishing (`HR` only)
+
+- **AI Job Assistant:** `POST /api/v1/hr/ai/jobs/{generate|improve|suggest-titles|screening-questions|recommend-platforms}`
+- **Platforms & OAuth:** `GET /api/v1/hr/platforms/`, `GET /api/v1/hr/platforms/connections`, `GET /api/v1/hr/platforms/{platform}/connect`, `GET /api/v1/hr/platforms/{platform}/callback`, `DELETE /api/v1/hr/platforms/{platform}/connection`
+- **Multi-Platform Distribution:** `POST /api/v1/hr/jobs/{job_id}/distribution/{preview|publish}`, `GET /api/v1/hr/jobs/{job_id}/distribution`, `GET /api/v1/hr/jobs/{job_id}/distribution/history`, `POST /api/v1/hr/jobs/{job_id}/distribution/{posting_id}/{manual-confirm|retry|close}`, `POST /api/v1/hr/applications/{application_id}/source`

@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.ai_engine.resume_improvement import generate_improvement_suggestions
 from app.core.dependencies import get_current_user, require_student
+from app.core.rate_limit import rate_limit_scope
 from app.database.connections.postgres import get_db_session
 from app.matching_engine.jd_parser import parse_job_description
 from app.models.job import JobDescription
@@ -29,6 +30,7 @@ router = APIRouter(prefix="/analysis", tags=["Analysis"])
 @router.post(
     "/student",
     status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(rate_limit_scope("ai_analysis", max_requests=20, window_seconds=60))],
     summary="Run explainable AI resume analysis against a target JD",
 )
 def analyze_student_resume(

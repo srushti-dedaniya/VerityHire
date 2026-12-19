@@ -8,7 +8,7 @@ from sqlalchemy import desc, select
 from sqlalchemy.orm import Session
 
 from app.core.dependencies import get_current_user
-from app.core.rate_limit import get_client_ip
+from app.core.rate_limit import get_client_ip, rate_limit_scope
 from app.database.connections.postgres import get_db_session
 from app.models.resume import Resume
 from app.models.user import User
@@ -45,7 +45,12 @@ def _serialize_resume(resume: Resume, include_text: bool = False) -> dict[str, A
     return payload
 
 
-@router.post("/upload", status_code=status.HTTP_201_CREATED, summary="Upload and parse a PDF or DOCX resume")
+@router.post(
+    "/upload",
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(rate_limit_scope("resume_upload"))],
+    summary="Upload and parse a PDF or DOCX resume",
+)
 async def upload_resume(
     request: Request,
     file: UploadFile = File(...),

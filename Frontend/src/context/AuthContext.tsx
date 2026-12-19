@@ -13,6 +13,7 @@ import { authService } from '@/services/auth/authService'
 import type {
   HRRegisterPayload,
   LoginPayload,
+  MeResponse,
   RecruiterProfile,
   StudentProfile,
   StudentRegisterPayload,
@@ -45,7 +46,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [studentProfile, setStudentProfile] = useState<StudentProfile | null>(null)
   const [recruiterProfile, setRecruiterProfile] = useState<RecruiterProfile | null>(null)
   const [isInitializing, setIsInitializing] = useState(true)
-  const initializedRef = useRef(false)
+  const initPromiseRef = useRef<Promise<MeResponse> | null>(null)
 
   const clearSession = useCallback(() => {
     setAccessToken(null)
@@ -68,13 +69,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [clearSession])
 
   useEffect(() => {
-    if (initializedRef.current) return
-    initializedRef.current = true
+    // Share a single in-flight refresh promise across React StrictMode remounts
+    // so we never trigger duplicate refresh-token rotation AND always update
+    // state on the live mounted component.
+    if (!initPromiseRef.current) {
+      initPromiseRef.current = authService.refresh().then(() => authService.getMe())
+    }
 
     let active = true
-    authService
-      .refresh()
-      .then(() => authService.getMe())
+    initPromiseRef.current
       .then((me) => {
         if (!active) return
         setUser(me.user)

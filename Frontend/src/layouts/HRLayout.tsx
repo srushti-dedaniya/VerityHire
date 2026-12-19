@@ -10,11 +10,15 @@ import {
   GitCompare,
   LayoutDashboard,
   LogOut,
+  Menu,
   PlusSquare,
   ShieldCheck,
+  Sparkles,
   Users,
   Video,
+  X,
 } from 'lucide-react'
+import { useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import BrandMark from '@/components/common/BrandMark'
 import NotificationBell from '@/components/notifications/NotificationBell'
@@ -25,6 +29,7 @@ const hrLinks = [
   { to: '/hr/dashboard', label: 'Overview', icon: LayoutDashboard },
   { to: '/hr/company-profile', label: 'Company Profile', icon: Building2 },
   { to: '/hr/jobs', label: 'Posted Jobs', icon: Briefcase },
+  { to: '/hr/ai-job-assistant', label: 'AI Job Assistant', icon: Sparkles },
   { to: '/hr/create-job', label: 'Create Job', icon: PlusSquare },
   { to: '/hr/batch-upload', label: 'Batch Screening', icon: FileStack },
   { to: '/hr/candidate-ranking', label: 'Candidate Ranking', icon: Users },
@@ -41,6 +46,7 @@ const hrLinks = [
 export default function HRLayout() {
   const { user, recruiterProfile, logout } = useAuth()
   const navigate = useNavigate()
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const handleLogout = async () => {
     await logout()
@@ -49,6 +55,57 @@ export default function HRLayout() {
 
   return (
     <div className="flex min-h-screen bg-ivory text-espresso">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-teal focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-cream"
+      >
+        Skip to main content
+      </a>
+
+      {mobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-40 flex bg-espresso/40 lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="HR navigation menu"
+        >
+          <aside className="flex w-72 max-w-[82vw] flex-col bg-teal px-3 py-6 text-cream shadow-xl">
+            <div className="flex items-center justify-between px-2">
+              <BrandMark tone="cream" />
+              <button
+                type="button"
+                aria-label="Close navigation menu"
+                onClick={() => setMobileMenuOpen(false)}
+                className="cursor-pointer rounded-full p-2 text-cream hover:bg-teal-dark"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <nav aria-label="Mobile HR navigation" className="mt-6 flex-1 space-y-0.5 overflow-y-auto">
+              {hrLinks.map(({ to, label, icon: Icon }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={({ isActive }) =>
+                    cn(
+                      'flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition',
+                      isActive
+                        ? 'bg-cream text-teal shadow-sm'
+                        : 'text-cream/80 hover:bg-teal-dark hover:text-cream',
+                    )
+                  }
+                >
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span>{label}</span>
+                </NavLink>
+              ))}
+            </nav>
+          </aside>
+          <div className="flex-1" onClick={() => setMobileMenuOpen(false)} />
+        </div>
+      )}
+
       <aside className="hidden w-68 shrink-0 flex-col border-r border-teal/15 bg-teal text-cream lg:flex">
         <div className="px-5 py-6">
           <Link to="/hr/dashboard">
@@ -59,7 +116,7 @@ export default function HRLayout() {
           </p>
         </div>
 
-        <nav className="flex-1 space-y-0.5 px-3">
+        <nav aria-label="HR navigation" className="flex-1 space-y-0.5 px-3">
           {hrLinks.map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
@@ -98,14 +155,24 @@ export default function HRLayout() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between border-b border-border bg-cream px-6 py-4 lg:px-8">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal">
-              HR &amp; Recruitment Portal
-            </p>
-            <p className="text-sm font-medium text-espresso">
-              {recruiterProfile?.company_name ?? 'Organization Workspace'}
-              {recruiterProfile?.industry ? ` · ${recruiterProfile.industry}` : ''}
-            </p>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              aria-label="Open navigation menu"
+              onClick={() => setMobileMenuOpen(true)}
+              className="inline-flex cursor-pointer items-center justify-center rounded-full border border-border bg-ivory p-2 text-espresso lg:hidden"
+            >
+              <Menu className="h-4 w-4" />
+            </button>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal">
+                HR &amp; Recruitment Portal
+              </p>
+              <p className="text-sm font-medium text-espresso">
+                {recruiterProfile?.company_name ?? 'Organization Workspace'}
+                {recruiterProfile?.industry ? ` · ${recruiterProfile.industry}` : ''}
+              </p>
+            </div>
           </div>
           <div className="flex items-center gap-3">
             <NotificationBell to="/hr/notifications" />
@@ -124,7 +191,7 @@ export default function HRLayout() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 px-6 py-7 lg:px-8">
+        <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 px-6 py-7 lg:px-8">
           <Outlet />
         </main>
       </div>

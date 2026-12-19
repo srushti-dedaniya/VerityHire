@@ -1,6 +1,6 @@
-# VerityHire - Local / Container Orchestration Skeleton
-# NOTE: Docker is optional for local development. Services are wired for future
-# containerization; configure values via a root .env file before running.
+# VerityHire - Local Production-Like Docker Compose
+# Docker is optional for local development (existing venv + Vite workflow remains unchanged).
+# Supply real secrets via .env files before launching; never commit .env files.
 
 services:
   postgres:
@@ -21,6 +21,20 @@ services:
       timeout: 5s
       retries: 5
 
+  redis:
+    image: redis:7-alpine
+    container_name: verityhire-redis
+    profiles: ["redis"]
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
   backend:
     build:
       context: ./Backend
@@ -31,22 +45,29 @@ services:
       - ./Backend/.env
     ports:
       - "8000:8000"
+    volumes:
+      - backend_storage:/app/storage
     depends_on:
       postgres:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health/live"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
 
   frontend:
     build:
-      context: ./Frontend
-      dockerfile: ../Deployment/frontend/Dockerfile
+      context: .
+      dockerfile: Deployment/frontend/Dockerfile
     container_name: verityhire-frontend
     restart: unless-stopped
-    env_file:
-      - ./Frontend/.env
     ports:
-      - "5173:5173"
+      - "8080:80"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
 
 volumes:
   postgres_data:
+  backend_storage:

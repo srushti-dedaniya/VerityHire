@@ -2,6 +2,7 @@
 
 from fastapi import APIRouter
 
+from app.api.v1.endpoints.ai_jobs_distribution import router as ai_jobs_dist_router
 from app.api.v1.endpoints.analytics_offers import router as analytics_offers_router
 from app.api.v1.endpoints.applications import router as applications_router
 from app.api.v1.endpoints.assessments import router as assessments_router
@@ -48,3 +49,4 @@ api_router.include_router(job_postings_router)
 api_router.include_router(applications_router)
 api_router.include_router(notifications_router)
 api_router.include_router(analytics_offers_router)
+api_router.include_router(ai_jobs_dist_router)

@@ -182,14 +182,74 @@ class LocalStorageBackend:
             target_path.unlink(missing_ok=True)
 
 
-_storage_instance: LocalStorageBackend | None = None
+class S3StorageBackend:
+    """S3-compatible private object storage adapter (requires boto3 + S3_BUCKET in prod)."""
+
+    def __init__(self) -> None:
+        settings = get_settings()
+        if not settings.s3_bucket:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="S3 storage backend selected but S3_BUCKET is not configured.",
+            )
+        try:
+            import boto3  # type: ignore[import-not-found]
+        except ImportError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="S3 storage requires optional dependency 'boto3'.",
+            ) from exc
+        self.bucket = settings.s3_bucket
+        self.expire_seconds = settings.s3_signed_url_expire_seconds
+        self.client = boto3.client(
+            "s3",
+            region_name=settings.s3_region or None,
+            endpoint_url=settings.s3_endpoint_url or None,
+        )
+
+    def save(self, content: bytes, original_filename: str | None, content_type: str | None) -> StoredFile:
+        safe_name, file_type = validate_document_bytes(content, original_filename, content_type)
+        file_hash = hashlib.sha256(content).hexdigest()
+        stored_filename = f"{uuid.uuid4().hex}.{file_type}"
+        key = f"resumes/{stored_filename}"
+        self.client.put_object(Bucket=self.bucket, Key=key, Body=content)
+        return StoredFile(
+            original_filename=safe_name,
+            stored_filename=stored_filename,
+            file_type=file_type,
+            file_size=len(content),
+            file_hash=file_hash,
+            storage_path=key,
+        )
+
+    def read(self, storage_path: str) -> bytes:
+        resp = self.client.get_object(Bucket=self.bucket, Key=storage_path)
+        return resp["Body"].read()
+
+    def generate_signed_url(self, storage_path: str) -> str:
+        """Return a short-lived pre-signed GET URL for authorized private downloads."""
+        return self.client.generate_presigned_url(
+            "get_object",
+            Params={"Bucket": self.bucket, "Key": storage_path},
+            ExpiresIn=self.expire_seconds,
+        )
+
+    def delete(self, storage_path: str) -> None:
+        self.client.delete_object(Bucket=self.bucket, Key=storage_path)
 
 
-def get_storage() -> LocalStorageBackend:
-    """Return configured private storage backend instance."""
+_storage_instance: LocalStorageBackend | S3StorageBackend | None = None
+
+
+def get_storage() -> LocalStorageBackend | S3StorageBackend:
+    """Return configured private storage backend instance (local dev or S3 prod)."""
     global _storage_instance
+    settings = get_settings()
     if _storage_instance is None:
-        _storage_instance = LocalStorageBackend()
+        if settings.storage_backend == "s3":
+            _storage_instance = S3StorageBackend()
+        else:
+            _storage_instance = LocalStorageBackend()
     return _storage_instance
 
 

@@ -7,7 +7,7 @@ VerityHire unifies two role-specific portals on a shared FastAPI backend, Postgr
 1. **Student Portal** (`/student/dashboard`) — Career readiness workspace for resume analysis, JD matching, project verification, assessments, and applications.
 2. **HR Portal** (`/hr/dashboard`) — Structured recruitment workspace for company profiles, jobs, batch screening, candidate comparison, and interviews.
 
-> **Project Status:** **Phase E Complete** — End-to-end recruitment platform across Phases A–E: Auth & RBAC, Resume Intelligence & Batch Screening, Skill Gaps / GitHub / Evidence / Roadmaps, Coding Assessments & Live WebRTC Interviews, plus Job Posting Management, Student Job Discovery & Saved Jobs, Transactional Applications, Audited Kanban Pipeline, In-App Notifications, Live PostgreSQL Hiring Analytics, and Offer Management.
+> **Project Status:** **Phase G Complete** — Full end-to-end platform across Phases A–G: Auth & RBAC, Resume Intelligence & Batch Screening, Skill Gaps / GitHub / Evidence / Roadmaps, Coding Assessments & WebRTC Interviews, Recruitment Pipeline / Kanban / Analytics / Offers, Production Security & CI/CD, plus AI Job Description Generator, Explainable Recruitment Platform Recommender, and Multi-Platform Assisted Publishing Center.
 
 ---
 
@@ -30,6 +30,8 @@ See full docs:
 - [Database Schema](Documentation/database-schema/database-design.md)
 - [API Overview](Documentation/api-documentation/api-overview.md)
 - [Environment Variables](Documentation/setup-guide/environment-variables.md)
+- [Production Deployment Guide](Documentation/deployment/production-deployment.md)
+- [PostgreSQL Backup & Recovery](Documentation/deployment/backup-and-recovery.md)
 - [Windows Setup Guide](Documentation/setup-guide/windows-setup.md)
 
 ---
@@ -88,4 +90,5 @@ npm run build
 - ✅ **Phase C** — Skill Gap Intelligence, GitHub OAuth/repo analyzer, SSRF-safe project URL & certificate evidence, Personalized Learning Roadmaps, consent-scoped HR evidence
 - ✅ **Phase D** — Coding Assessment Builder, Judge0 sandbox adapter, encrypted hidden tests, consent monitoring, Interview Scheduling, WebRTC video rooms, content-only AI interview evaluation, unified reports
 - ✅ **Phase E** — Job Posting Management, Student Job Discovery & Saved Jobs, Transactional Applications, 10-Stage Audited Kanban Pipeline, Phase D Integration, In-App Notifications, Hiring Analytics, Offer Management
-- ⏭ **Phase F (Next)** — Production Docker deployment, CI/CD pipeline, email provider integration, and scaling hardening
+- ✅ **Phase F** — Security Hardening, Redacting Structured Logging, Request Tracing, Health Probes, DB Pool Tuning, Optional Redis/S3 Adapters, Frontend Code Splitting, GitHub Actions CI, Docker/Nginx Configs, Backup Docs & Accessibility
+- ✅ **Phase G** — AI Job Description Generator, Requirement & Screening Question Intelligence, Explainable Recruitment Platform Recommender, Encrypted OAuth Adapter, Multi-Platform Assisted Publishing Center & External Posting Tracker

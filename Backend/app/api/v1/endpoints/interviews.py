@@ -7,7 +7,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, WebSocket, WebSocketDisconnect, status
 from pydantic import BaseModel, Field
-from sqlalchemy import desc, select
+from sqlalchemy import desc, or_, select
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
@@ -23,12 +23,15 @@ from app.models.interview import Interview, InterviewConsent, InterviewParticipa
 from app.models.interview_report import InterviewEvaluation, InterviewTranscript
 from app.models.recording import InterviewRecording
 from app.models.user import User
+from app.services.email_service import send_email
+from app.services.notification_service import create_notification
 
 router = APIRouter(prefix="/interviews", tags=["Interviews"])
 
 
 class ScheduleInterviewRequest(BaseModel):
     candidate_email: str | None = None
+    candidate_name: str | None = Field(default=None, max_length=200)
     candidate_id: str | None = None
     job_id: str | None = None
     interview_type: str = "Technical Interview"
@@ -64,7 +67,12 @@ def _check_access(db: Session, interview_id: UUID, user: User) -> Interview:
     iv = db.get(Interview, interview_id)
     if iv is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Interview not found.")
-    if user.id not in (iv.recruiter_id, iv.candidate_id):
+    is_external_match = bool(
+        iv.external_candidate_email
+        and user.email
+        and iv.external_candidate_email.lower() == user.email.lower()
+    )
+    if user.id not in (iv.recruiter_id, iv.candidate_id) and not is_external_match:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Not authorized for this interview.")
     return iv
 
@@ -94,15 +102,27 @@ def _has_slot_conflict(
     return False
 
 
-def _serialize_interview(db: Session, iv: Interview) -> dict[str, Any]:
-    cand = db.get(User, iv.candidate_id)
+def _serialize_interview(
+    db: Session,
+    iv: Interview,
+    email_notification: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    cand = db.get(User, iv.candidate_id) if iv.candidate_id else None
     rec = db.get(User, iv.recruiter_id)
     consents = db.execute(select(InterviewConsent).where(InterviewConsent.interview_id == iv.id)).scalars().all()
-    return {
+    is_external = cand is None
+    display_name = (
+        cand.full_name
+        if cand
+        else (iv.external_candidate_name or (iv.external_candidate_email.split("@")[0].replace(".", " ").title() if iv.external_candidate_email else "Invited Candidate"))
+    )
+    display_email = cand.email if cand else iv.external_candidate_email
+    data: dict[str, Any] = {
         "id": str(iv.id),
-        "candidate_id": str(iv.candidate_id),
-        "candidate_name": cand.full_name if cand else "Candidate",
-        "candidate_email": cand.email if cand else None,
+        "candidate_id": str(iv.candidate_id) if iv.candidate_id else None,
+        "candidate_name": display_name,
+        "candidate_email": display_email,
+        "is_external_invite": is_external,
         "recruiter_id": str(iv.recruiter_id),
         "recruiter_name": rec.full_name if rec else "Recruiter",
         "interview_type": iv.interview_type,
@@ -124,21 +144,40 @@ def _serialize_interview(db: Session, iv: Interview) -> dict[str, Any]:
             for c in consents
         ],
     }
+    if email_notification is not None:
+        data["email_notification"] = email_notification
+    return data
 
 
-@router.post("/", status_code=status.HTTP_201_CREATED, summary="Schedule an interview with conflict detection (HR)")
+@router.post("/", status_code=status.HTTP_201_CREATED, summary="Schedule an interview for registered or external student email (HR)")
 def schedule_interview(
     payload: ScheduleInterviewRequest,
     current_user: User = Depends(require_hr),
     db: Session = Depends(get_db_session),
 ) -> dict[str, Any]:
     candidate: User | None = None
+    ext_email: str | None = None
+    ext_name: str | None = None
+
     if payload.candidate_id:
         candidate = db.get(User, UUID(payload.candidate_id))
-    elif payload.candidate_email:
-        candidate = db.execute(select(User).where(User.email == payload.candidate_email.strip().lower())).scalar_one_or_none()
-    if candidate is None or candidate.role.value != "STUDENT":
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Student candidate not found.")
+        if candidate is None or candidate.role.value != "STUDENT":
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Student candidate not found.")
+    elif payload.candidate_email and payload.candidate_email.strip():
+        normalized_email = payload.candidate_email.strip().lower()
+        if "@" not in normalized_email or "." not in normalized_email.split("@")[-1]:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Please enter a valid candidate email address.")
+        found = db.execute(select(User).where(User.email == normalized_email)).scalar_one_or_none()
+        if found is not None and found.role.value == "STUDENT":
+            candidate = found
+        elif found is not None and found.role.value != "STUDENT":
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="That email belongs to a non-student account.")
+        else:
+            # Allow inviting any external student who isn't registered on VerityHire yet!
+            ext_email = normalized_email
+            ext_name = (payload.candidate_name or "").strip() or normalized_email.split("@")[0].replace(".", " ").replace("_", " ").title()
+    else:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Provide either candidate_id or candidate_email.")
 
     start_utc = payload.scheduled_at.astimezone(timezone.utc) if payload.scheduled_at.tzinfo else payload.scheduled_at.replace(tzinfo=timezone.utc)
     if _has_slot_conflict(db, current_user.id, start_utc, payload.duration_minutes):
@@ -148,7 +187,9 @@ def schedule_interview(
         )
 
     iv = Interview(
-        candidate_id=candidate.id,
+        candidate_id=candidate.id if candidate else None,
+        external_candidate_email=ext_email,
+        external_candidate_name=ext_name,
         recruiter_id=current_user.id,
         job_id=UUID(payload.job_id) if payload.job_id else None,
         interview_type=payload.interview_type,
@@ -162,7 +203,16 @@ def schedule_interview(
     db.flush()
 
     db.add(InterviewParticipant(interview_id=iv.id, user_id=current_user.id, participant_role="recruiter", attendance_status="accepted"))
-    db.add(InterviewParticipant(interview_id=iv.id, user_id=candidate.id, participant_role="candidate", attendance_status="invited"))
+    if candidate is not None:
+        db.add(InterviewParticipant(interview_id=iv.id, user_id=candidate.id, participant_role="candidate", attendance_status="invited"))
+        create_notification(
+            db,
+            user_id=candidate.id,
+            event_type="interview.scheduled",
+            title=f"Interview Scheduled: {iv.interview_type}",
+            message=f"{current_user.full_name} scheduled a {iv.interview_type} for {start_utc.strftime('%Y-%m-%d %H:%M UTC')}.",
+            action_url=f"/student/interviews/{iv.id}/room",
+        )
 
     for idx, q in enumerate(payload.questions, start=1):
         db.add(
@@ -176,7 +226,32 @@ def schedule_interview(
 
     db.commit()
     db.refresh(iv)
-    return _serialize_interview(db, iv)
+
+    # Always prepare and attempt email notification (real SMTP if configured, else safe dev log + mailto)
+    settings = get_settings()
+    target_email = candidate.email if candidate else (ext_email or "")
+    target_name = candidate.full_name if candidate else (ext_name or "Candidate")
+    join_url = f"{settings.frontend_url.rstrip('/')}/student/interviews/{iv.id}/room"
+    signup_url = f"{settings.frontend_url.rstrip('/')}/register/student"
+    email_subject = f"VerityHire Interview Invitation: {iv.interview_type}"
+    email_body = (
+        f"Hello {target_name},\n\n"
+        f"{current_user.full_name} has invited you to a {iv.interview_type} via VerityHire.\n\n"
+        f"Date & Time (UTC): {start_utc.strftime('%Y-%m-%d %H:%M UTC')}\n"
+        f"Duration: {iv.duration_minutes} minutes\n"
+        f"Room Reference: {iv.meeting_reference}\n"
+        + (f"\nInstructions:\n{iv.instructions}\n" if iv.instructions else "")
+        + f"\nJoin Interview Room: {join_url}\n"
+        + (
+            f"\nNew to VerityHire? Create a free Student account using this exact email ({target_email}) "
+            f"to access the interview room:\n{signup_url}\n"
+            if candidate is None
+            else ""
+        )
+        + "\nBest regards,\nVerityHire Scheduling"
+    )
+    email_result = send_email(target_email, email_subject, email_body)
+    return _serialize_interview(db, iv, email_notification=email_result)
 
 
 @router.get("/", summary="List scheduled interviews for authenticated HR or Student")
@@ -184,8 +259,16 @@ def list_interviews(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db_session),
 ) -> list[dict[str, Any]]:
-    col = Interview.recruiter_id if current_user.role.value == "HR" else Interview.candidate_id
-    rows = db.execute(select(Interview).where(col == current_user.id).order_by(desc(Interview.scheduled_at))).scalars().all()
+    if current_user.role.value == "HR":
+        stmt = select(Interview).where(Interview.recruiter_id == current_user.id)
+    else:
+        stmt = select(Interview).where(
+            or_(
+                Interview.candidate_id == current_user.id,
+                Interview.external_candidate_email == current_user.email.lower(),
+            )
+        )
+    rows = db.execute(stmt.order_by(desc(Interview.scheduled_at))).scalars().all()
     return [_serialize_interview(db, iv) for iv in rows]
 
 
@@ -300,7 +383,14 @@ async def webrtc_signaling_ws(
         return
 
     iv = db.get(Interview, interview_id)
-    if iv is None or user_id not in (iv.recruiter_id, iv.candidate_id):
+    if iv is None:
+        await websocket.close(code=1008)
+        return
+    is_allowed = user_id in (iv.recruiter_id, iv.candidate_id)
+    if not is_allowed and iv.external_candidate_email:
+        u = db.get(User, user_id)
+        is_allowed = bool(u and u.email.lower() == iv.external_candidate_email.lower())
+    if not is_allowed:
         await websocket.close(code=1008)
         return
 

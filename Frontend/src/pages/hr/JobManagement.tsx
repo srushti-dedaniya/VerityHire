@@ -73,13 +73,21 @@ export default function JobManagement() {
             pipeline.
           </p>
         </div>
-        <Link
-          to="/hr/create-job"
-          className="inline-flex items-center gap-1.5 rounded-full bg-teal px-5 py-2.5 text-xs font-semibold text-cream transition hover:bg-teal-dark"
-        >
-          <Plus className="h-4 w-4" />
-          New Job Posting
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            to="/hr/ai-job-assistant"
+            className="inline-flex items-center gap-1.5 rounded-full bg-terracotta px-4 py-2.5 text-xs font-semibold text-cream transition hover:bg-terracotta-dark"
+          >
+            AI Job Assistant
+          </Link>
+          <Link
+            to="/hr/create-job"
+            className="inline-flex items-center gap-1.5 rounded-full bg-teal px-5 py-2.5 text-xs font-semibold text-cream transition hover:bg-teal-dark"
+          >
+            <Plus className="h-4 w-4" />
+            New Job Posting
+          </Link>
+        </div>
       </div>
 
       {error && (

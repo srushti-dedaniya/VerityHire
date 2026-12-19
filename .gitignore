@@ -45,6 +45,8 @@ Backend/storage/temporary/*
 !Backend/storage/temporary/README.md
 Backend/storage/reports/*
 !Backend/storage/reports/README.md
+Backend/storage/submissions/*
+!Backend/storage/submissions/README.md
 *.pdf
 *.docx
 *.mp4

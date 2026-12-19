@@ -22,6 +22,15 @@ from app.models.interview_report import (
     InterviewTranscript,
 )
 from app.models.job import JobDescription
+from app.models.job_distribution import (
+    ExternalApplicationSource,
+    ExternalJobPosting,
+    ExternalPostingHistory,
+    HRPlatformConnection,
+    JobDescriptionGeneration,
+    JobDistributionRecommendation,
+    RecruitmentPlatform,
+)
 from app.models.job_offer import JobOffer, OfferStatusHistory
 from app.models.job_posting import JobPosting, SavedJob
 from app.models.learning_roadmap import LearningRoadmap, RoadmapProgress, RoadmapTask, RoadmapWeek
@@ -92,4 +101,11 @@ __all__ = [
     "NotificationPreference",
     "JobOffer",
     "OfferStatusHistory",
+    "JobDescriptionGeneration",
+    "RecruitmentPlatform",
+    "HRPlatformConnection",
+    "JobDistributionRecommendation",
+    "ExternalJobPosting",
+    "ExternalPostingHistory",
+    "ExternalApplicationSource",
 ]

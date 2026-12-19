@@ -1,3 +1,4 @@
+import { StrictMode } from 'react'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
@@ -219,5 +220,28 @@ describe('Phase A Authentication & RBAC Flows', () => {
       expect(mockedAuth.logout).toHaveBeenCalledTimes(1)
       expect(screen.getByText(/Sign in to VerityHire/i)).toBeInTheDocument()
     })
+  })
+
+  it('completes session verification under React StrictMode with a single refresh call', async () => {
+    mockedAuth.refresh.mockResolvedValue({
+      access_token: 'tok-hr',
+      token_type: 'bearer',
+      expires_in: 900,
+      user: hrUser,
+    })
+    mockedAuth.getMe.mockResolvedValue(hrMe)
+
+    render(
+      <StrictMode>
+        <MemoryRouter initialEntries={['/hr/dashboard']}>
+          <AuthProvider>
+            <AppRoutes />
+          </AuthProvider>
+        </MemoryRouter>
+      </StrictMode>,
+    )
+
+    expect(await screen.findByRole('heading', { name: /Northstar Systems/i })).toBeInTheDocument()
+    expect(mockedAuth.refresh).toHaveBeenCalledTimes(1)
   })
 })

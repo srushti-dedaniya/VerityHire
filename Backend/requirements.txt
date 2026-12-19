@@ -28,8 +28,11 @@ reportlab>=4.2.5
 # Phase C: Encrypted Token Storage
 cryptography>=43.0.0
 
-# Optional (NOT auto-installed to avoid large PyTorch download):
-# sentence-transformers>=3.3.0  # Enable with EMBEDDING_PROVIDER=sentence-transformers
+# Optional production adapters (install explicitly where required):
+# sentence-transformers>=3.3.0  # EMBEDDING_PROVIDER=sentence-transformers
+# redis>=5.2.0                  # Distributed rate limiting & public cache (REDIS_URL)
+# boto3>=1.35.0                 # S3-compatible private object storage (STORAGE_BACKEND=s3)
+# gunicorn>=23.0.0              # Linux production process manager with uvicorn workers
 
 # Testing
 pytest>=8.3.0
