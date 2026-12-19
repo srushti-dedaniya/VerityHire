@@ -1,11 +1,5 @@
-﻿import PagePlaceholder from '@/components/common/PagePlaceholder'
+import InterviewRoom from '@/pages/student/InterviewRoom'
 
-export default function InterviewRoom() {
-  return (
-    <PagePlaceholder
-      title="Interview Room"
-      portal="HR Portal"
-      description="Conduct structured interviews with recording and analysis hooks."
-    />
-  )
+export default function HRInterviewRoom() {
+  return <InterviewRoom />
 }

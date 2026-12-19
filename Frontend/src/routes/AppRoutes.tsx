@@ -25,10 +25,12 @@ import AnalysisHistory from '@/pages/student/AnalysisHistory'
 import ApplicationTracker from '@/pages/student/ApplicationTracker'
 import CertificateVerification from '@/pages/student/CertificateVerification'
 import CodingAssessments from '@/pages/student/CodingAssessments'
+import CodingWorkspace from '@/pages/student/CodingWorkspace'
 import EvidenceDashboard from '@/pages/student/EvidenceDashboard'
 import GitHubConnect from '@/pages/student/GitHubConnect'
 import JDMatcher from '@/pages/student/JDMatcher'
 import LearningRoadmap from '@/pages/student/LearningRoadmap'
+import MyInterviews from '@/pages/student/MyInterviews'
 import ProjectVerification from '@/pages/student/ProjectVerification'
 import ResumeAnalysisResult from '@/pages/student/ResumeAnalysisResult'
 import ResumeAnalyzer from '@/pages/student/ResumeAnalyzer'
@@ -95,6 +97,9 @@ export default function AppRoutes() {
             <Route path="roadmap" element={<LearningRoadmap />} />
             <Route path="roadmaps/:roadmapId" element={<RoadmapDetails />} />
             <Route path="coding-assessments" element={<CodingAssessments />} />
+            <Route path="coding-assessments/:assignmentId" element={<CodingWorkspace />} />
+            <Route path="interviews" element={<MyInterviews />} />
+            <Route path="interviews/:interviewId/room" element={<StudentInterviewRoom />} />
             <Route path="interview-room" element={<StudentInterviewRoom />} />
             <Route path="interview-feedback" element={<StudentInterviewFeedback />} />
             <Route path="applications" element={<ApplicationTracker />} />
@@ -119,6 +124,7 @@ export default function AppRoutes() {
             <Route path="candidate-comparison" element={<CandidateComparison />} />
             <Route path="evidence-reports" element={<EvidenceReports />} />
             <Route path="interviews" element={<InterviewScheduling />} />
+            <Route path="interviews/:interviewId/room" element={<HRInterviewRoom />} />
             <Route path="assessment-builder" element={<AssessmentBuilder />} />
             <Route path="interview-room" element={<HRInterviewRoom />} />
             <Route path="analytics" element={<RecruitmentAnalytics />} />

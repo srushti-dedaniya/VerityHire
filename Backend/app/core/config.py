@@ -66,6 +66,19 @@ class Settings(BaseSettings):
     url_verify_max_bytes: int = 512000
     max_certificate_size_mb: int = 5
 
+    # Phase D: Sandboxed Code Execution (Judge0), WebRTC, Recording & Transcription
+    judge0_api_url: str = ""
+    judge0_api_key: str = ""
+    judge0_timeout_seconds: int = 12
+    code_exec_cpu_limit_sec: float = 2.0
+    code_exec_memory_limit_kb: int = 128000
+    webrtc_stun_urls: str = "stun:stun.l.google.com:19302"
+    webrtc_turn_url: str = ""
+    webrtc_turn_username: str = ""
+    webrtc_turn_credential: str = ""
+    recording_retention_days: int = 30
+    transcription_provider: Literal["none", "whisper_local", "external_api"] = "none"
+
     # External AI / Platform Keys (placeholders only; supplied via .env)
     gemini_api_key: str = ""
     openai_api_key: str = ""

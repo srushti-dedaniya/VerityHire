@@ -28,6 +28,10 @@ engine = create_engine(TEST_DATABASE_URL, pool_pre_ping=True, future=True)
 TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 TRUNCATE_TABLES = (
+    "candidate_assessment_summaries, interview_evaluations, interview_transcripts, "
+    "interview_recordings, interview_questions, interview_consents, interview_participants, interviews, "
+    "assessment_integrity_events, test_case_results, code_submissions, assessment_sessions, "
+    "assessment_assignments, assessment_test_cases, assessment_questions, assessments, "
     "roadmap_progress, roadmap_tasks, roadmap_weeks, learning_roadmaps, "
     "certificate_evidences, project_evidences, verified_repositories, github_connections, "
     "oauth_states, skill_gap_analyses, "

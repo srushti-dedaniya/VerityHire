@@ -55,3 +55,13 @@ Base prefix: `/api/v1` · OpenAPI docs: `http://localhost:8000/docs`
 - **Evidence (`STUDENT`):** `POST /api/v1/evidence/project/verify`, `GET /api/v1/evidence/projects`, `GET /api/v1/evidence/projects/{project_id}`, `POST /api/v1/evidence/certificates/upload`, `POST /api/v1/evidence/certificates/verify`, `GET /api/v1/evidence/certificates`, `GET /api/v1/evidence/dashboard`
 - **Roadmaps (`STUDENT`):** `POST /api/v1/roadmaps/generate`, `GET /api/v1/roadmaps/`, `GET /api/v1/roadmaps/{roadmap_id}`, `PUT /api/v1/roadmaps/{roadmap_id}`, `PATCH /api/v1/roadmaps/{roadmap_id}/tasks/{task_id}`, `GET /api/v1/roadmaps/{roadmap_id}/progress`, `POST /api/v1/roadmaps/{roadmap_id}/regenerate`
 - **HR Consent-Scoped Evidence (`HR`):** `GET /api/v1/hr/candidates/{candidate_id}/evidence` (excludes unshared evidence, private repos, roadmaps, and personal notes)
+
+## Phase D: Coding Assessments, WebRTC Interviews & AI Analysis
+
+- **HR Assessment Builder:** `POST/GET /api/v1/assessments/`, `GET/PUT/DELETE /api/v1/assessments/{id}`, `POST /api/v1/assessments/generate-questions`, `POST /api/v1/assessments/{id}/questions`, `PUT /api/v1/assessments/{id}/publish`, `POST /api/v1/assessments/{id}/assign`, `GET /api/v1/assessments/{id}/assignments`
+- **Student Assessments:** `GET /api/v1/student/assessments`, `GET /api/v1/student/assessments/{assignment_id}`, `POST .../start`, `POST .../events`, `POST .../submit`, `GET .../result`
+- **Code Execution (Judge0 adapter):** `GET /api/v1/code/provider-status`, `POST /api/v1/code/run`, `POST /api/v1/code/submit`, `GET /api/v1/code/submissions/{id}`
+- **Interviews & WebRTC:** `POST/GET /api/v1/interviews/`, `GET /api/v1/interviews/{id}`, `PUT .../notes`, `POST .../accept`, `POST .../reschedule`, `POST .../cancel`, `POST .../join`, `WS /api/v1/interviews/{id}/signaling`
+- **Consent & Recording:** `POST /api/v1/interviews/{id}/consent`, `POST .../recording/start`, `POST .../recording/stop`, `GET .../recording`
+- **Transcription & AI Rubric:** `POST/GET /api/v1/interviews/{id}/transcript|transcribe`, `POST/GET /api/v1/interviews/{id}/analyze|analysis`
+- **Unified Report (`HR`):** `GET /api/v1/hr/candidates/{candidate_id}/assessment-report`, `GET .../assessment-history`

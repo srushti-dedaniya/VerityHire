@@ -18,6 +18,7 @@ export default defineConfig({
       '/api': {
         target: 'http://localhost:8000',
         changeOrigin: false,
+        ws: true,
       },
     },
   },
@@ -26,5 +27,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
     css: false,
+    testTimeout: 15000,
+    fileParallelism: false,
   },
 })

@@ -1,15 +1,30 @@
 """SQLAlchemy ORM model exports for Alembic metadata discovery."""
 
 from app.database.connections.postgres import Base
+from app.models.assessment import (
+    Assessment,
+    AssessmentAssignment,
+    AssessmentQuestion,
+    AssessmentSession,
+    AssessmentTestCase,
+)
 from app.models.audit_log import AuditLog
 from app.models.batch_screening import BatchScreening
 from app.models.candidate_match import CandidateAnalysis
+from app.models.coding_submission import AssessmentIntegrityEvent, CodeSubmission, TestCaseResult
 from app.models.company import Company
 from app.models.github_evidence import GitHubConnection, OAuthState, VerifiedRepository
+from app.models.interview import Interview, InterviewConsent, InterviewParticipant, InterviewQuestion
+from app.models.interview_report import (
+    CandidateAssessmentSummary,
+    InterviewEvaluation,
+    InterviewTranscript,
+)
 from app.models.job import JobDescription
 from app.models.learning_roadmap import LearningRoadmap, RoadmapProgress, RoadmapTask, RoadmapWeek
 from app.models.password_reset_token import PasswordResetToken
 from app.models.project_certificate_evidence import CertificateEvidence, ProjectEvidence
+from app.models.recording import InterviewRecording
 from app.models.recruiter_profile import RecruiterProfile
 from app.models.refresh_token import RefreshToken
 from app.models.resume import Resume
@@ -48,4 +63,20 @@ __all__ = [
     "RoadmapWeek",
     "RoadmapTask",
     "RoadmapProgress",
+    "Assessment",
+    "AssessmentQuestion",
+    "AssessmentTestCase",
+    "AssessmentAssignment",
+    "AssessmentSession",
+    "CodeSubmission",
+    "TestCaseResult",
+    "AssessmentIntegrityEvent",
+    "Interview",
+    "InterviewParticipant",
+    "InterviewConsent",
+    "InterviewQuestion",
+    "InterviewRecording",
+    "InterviewTranscript",
+    "InterviewEvaluation",
+    "CandidateAssessmentSummary",
 ]

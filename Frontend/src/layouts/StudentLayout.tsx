@@ -26,7 +26,7 @@ const studentLinks = [
   { to: '/student/evidence', label: 'Evidence Vault', icon: Sparkles },
   { to: '/student/roadmap', label: 'Learning Roadmap', icon: Briefcase },
   { to: '/student/coding-assessments', label: 'Coding Assessments', icon: Code2 },
-  { to: '/student/interview-room', label: 'Interview Room', icon: MessageSquare },
+  { to: '/student/interviews', label: 'My Interviews', icon: MessageSquare },
 ]
 
 export default function StudentLayout() {

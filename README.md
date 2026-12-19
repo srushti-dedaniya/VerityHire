@@ -7,7 +7,7 @@ VerityHire unifies two role-specific portals on a shared FastAPI backend, Postgr
 1. **Student Portal** (`/student/dashboard`) — Career readiness workspace for resume analysis, JD matching, project verification, assessments, and applications.
 2. **HR Portal** (`/hr/dashboard`) — Structured recruitment workspace for company profiles, jobs, batch screening, candidate comparison, and interviews.
 
-> **Project Status:** **Phase C Complete** — VerityHire now includes Skill Gap Intelligence (7-category classification + evidence-based proficiency), GitHub OAuth & read-only repository analysis (encrypted tokens at rest), SSRF-safe Project URL verification, Certificate evidence tracking, Personalized Learning Roadmaps with non-destructive progress preservation, and consent-scoped HR candidate evidence views.
+> **Project Status:** **Phase D Complete** — Full foundation across Phases A–D: Auth & RBAC, Resume Intelligence & Batch Screening, Skill Gaps / GitHub / Evidence / Roadmaps, Coding Assessment Builder (Judge0 adapter + encrypted hidden tests + consent monitoring), Conflict-Checked Interview Scheduling, Live WebRTC Video Rooms (FastAPI WebSocket signaling), Consent-Based Recording, Content-Only AI Interview Evaluation, and Unified Candidate Assessment Reports.
 
 ---
 
@@ -86,6 +86,7 @@ npm run build
 - ✅ **Phase A** — PostgreSQL schema & Alembic migration, Student/HR auth, RBAC, editorial UI & dashboard shells, backend + frontend tests
 - ✅ **Phase B** — Secure PDF/DOCX parsing, JD intelligence, hybrid TF-IDF semantic matcher, explainable evidence scoring, PDF/CSV reports, Student & HR workflows
 - ✅ **Phase C** — Skill Gap Intelligence, GitHub OAuth/repo analyzer, SSRF-safe project URL & certificate evidence, Personalized Learning Roadmaps, consent-scoped HR evidence
-- ⏭ **Phase D (Next)** — Coding assessment builder, sandboxed execution, interview scheduling & analysis
+- ✅ **Phase D** — Coding Assessment Builder, Judge0 sandbox adapter, encrypted hidden tests, consent monitoring, Interview Scheduling, WebRTC video rooms, content-only AI interview evaluation, unified reports
+- ⏭ **Phase E (Next)** — Production analytics, hardening, Docker deployment & CI/CD
 - ⏭ **Phase D** — Coding assessment builder, sandboxed execution, interview scheduling & analysis
 - ⏭ **Phase E** — Analytics dashboards, hardening, Docker deployment & CI/CD
