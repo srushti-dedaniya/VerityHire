@@ -1,0 +1,51 @@
+"""SQLAlchemy ORM model exports for Alembic metadata discovery."""
+
+from app.database.connections.postgres import Base
+from app.models.audit_log import AuditLog
+from app.models.batch_screening import BatchScreening
+from app.models.candidate_match import CandidateAnalysis
+from app.models.company import Company
+from app.models.github_evidence import GitHubConnection, OAuthState, VerifiedRepository
+from app.models.job import JobDescription
+from app.models.learning_roadmap import LearningRoadmap, RoadmapProgress, RoadmapTask, RoadmapWeek
+from app.models.password_reset_token import PasswordResetToken
+from app.models.project_certificate_evidence import CertificateEvidence, ProjectEvidence
+from app.models.recruiter_profile import RecruiterProfile
+from app.models.refresh_token import RefreshToken
+from app.models.resume import Resume
+from app.models.resume_analysis import Analysis
+from app.models.resume_issue import ResumeIssue
+from app.models.skill_evidence import SkillEvidence
+from app.models.skill_gap import SkillGapAnalysis
+from app.models.student_profile import StudentProfile
+from app.models.user import User
+from app.models.user_session import UserSession
+
+__all__ = [
+    "Base",
+    "User",
+    "Company",
+    "StudentProfile",
+    "RecruiterProfile",
+    "UserSession",
+    "RefreshToken",
+    "PasswordResetToken",
+    "AuditLog",
+    "Resume",
+    "JobDescription",
+    "Analysis",
+    "BatchScreening",
+    "CandidateAnalysis",
+    "SkillEvidence",
+    "ResumeIssue",
+    "SkillGapAnalysis",
+    "OAuthState",
+    "GitHubConnection",
+    "VerifiedRepository",
+    "ProjectEvidence",
+    "CertificateEvidence",
+    "LearningRoadmap",
+    "RoadmapWeek",
+    "RoadmapTask",
+    "RoadmapProgress",
+]

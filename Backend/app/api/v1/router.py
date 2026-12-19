@@ -1,0 +1,34 @@
+"""API v1 root router registering Phase A, Phase B, and Phase C routers."""
+
+from fastapi import APIRouter
+
+from app.api.v1.endpoints.auth import router as auth_router
+from app.api.v1.endpoints.candidate_matching import router as screening_router
+from app.api.v1.endpoints.evidence_verification import router as evidence_router
+from app.api.v1.endpoints.github import router as github_router
+from app.api.v1.endpoints.health import router as health_router
+from app.api.v1.endpoints.hr_evidence import router as hr_evidence_router
+from app.api.v1.endpoints.jobs import router as jobs_router
+from app.api.v1.endpoints.recruiter import router as recruiter_router
+from app.api.v1.endpoints.resume_analysis import router as analysis_router
+from app.api.v1.endpoints.resumes import router as resumes_router
+from app.api.v1.endpoints.roadmaps import router as roadmaps_router
+from app.api.v1.endpoints.skills import router as skills_router
+from app.api.v1.endpoints.student import router as student_router
+from app.api.v1.endpoints.users import router as users_router
+
+api_router = APIRouter()
+api_router.include_router(health_router)
+api_router.include_router(auth_router)
+api_router.include_router(users_router)
+api_router.include_router(student_router)
+api_router.include_router(recruiter_router)
+api_router.include_router(resumes_router)
+api_router.include_router(jobs_router)
+api_router.include_router(analysis_router)
+api_router.include_router(screening_router)
+api_router.include_router(skills_router)
+api_router.include_router(github_router)
+api_router.include_router(evidence_router)
+api_router.include_router(roadmaps_router)
+api_router.include_router(hr_evidence_router)

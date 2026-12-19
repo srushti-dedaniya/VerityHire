@@ -1,0 +1,1 @@
+"""VerityHire backend application package."""

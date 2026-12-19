@@ -1,0 +1,32 @@
+# Backend Config
+
+# Virtual Environment & Cache
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Environment & Secrets
+.env
+.env.local
+!.env.example
+
+# Private Uploaded Files & Reports (NEVER commit)
+storage/resumes/*
+!storage/resumes/README.md
+storage/temporary/*
+!storage/temporary/README.md
+storage/reports/*
+!storage/reports/README.md
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

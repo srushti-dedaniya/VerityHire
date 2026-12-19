@@ -1,0 +1,36 @@
+@theme {
+  /* VerityHire Editorial Palette */
+  --color-ivory: #f2e9dc;
+  --color-beige: #e5d5c1;
+  --color-terracotta: #a95635;
+  --color-terracotta-dark: #8c4529;
+  --color-teal: #174d49;
+  --color-teal-dark: #103936;
+  --color-espresso: #29251f;
+  --color-cream: #fffcf8;
+
+  /* Semantic Aliases */
+  --color-primary: #a95635;
+  --color-primary-foreground: #fffcf8;
+  --color-secondary: #174d49;
+  --color-secondary-foreground: #fffcf8;
+  --color-surface: #f2e9dc;
+  --color-surface-card: #fffcf8;
+  --color-surface-subtle: #e5d5c1;
+  --color-foreground: #29251f;
+  --color-muted: #655b4e;
+  --color-border: #d8c7b2;
+  --color-success: #174d49;
+  --color-warning: #9c5a18;
+  --color-danger: #9f2d20;
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-heading: "DM Serif Display", Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-accent: "Caveat", cursive;
+
+  /* Warm Editorial Shadows */
+  --shadow-editorial: 0 10px 30px -12px rgba(41, 37, 31, 0.12);
+  --shadow-card: 0 4px 18px -6px rgba(41, 37, 31, 0.08);
+}

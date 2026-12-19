@@ -1,0 +1,52 @@
+# VerityHire - Local / Container Orchestration Skeleton
+# NOTE: Docker is optional for local development. Services are wired for future
+# containerization; configure values via a root .env file before running.
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: verityhire-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-verityhire}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_in_env}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-verityhire}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: ../Deployment/backend/Dockerfile
+    container_name: verityhire-backend
+    restart: unless-stopped
+    env_file:
+      - ./Backend/.env
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: ../Deployment/frontend/Dockerfile
+    container_name: verityhire-frontend
+    restart: unless-stopped
+    env_file:
+      - ./Frontend/.env
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

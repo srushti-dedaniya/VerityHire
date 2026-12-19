@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import "./theme.css";
+@import "./animations.css";
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    color-scheme: light;
+  }
+
+  h1,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  h2,
+  h3,
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  .font-accent {
+    font-family: var(--font-accent);
+  }
+}
+
+.editorial-card {
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.editorial-panel {
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-editorial);
+}
+
+.editorial-grain {
+  background-image: radial-gradient(rgba(41, 37, 31, 0.04) 0.75px, transparent 0.75px);
+  background-size: 18px 18px;
+}
